@@ -5,31 +5,43 @@
 @endsection
 
 @section('content')
-<a href="/albums">← Retour aux albums</a>
+<div class="album-page">
+    <a href="/albums" class="album-back">← Retour aux albums</a>
 
-<h1>{{ $album->titre }}</h1>
-<div class="modal-backdrop">
-<div class ="largephoto">
-    <img src="https://img.hardloop.com/image/upload/v1609858588/articles/id-645-comment-choisir-ses-raquettes-a-neige/randonnee-en-raquettes.jpg" alt="">
-</div>
-</div>
+    <h1 class="album-title">{{ $album->titre }}</h1>
 
-<div class="photos">
-    @forelse ($photos as $photo)
-        <div class="photo">
-            <img src="{{ $photo->url }}" alt="{{ $photo->titre }}">
-            <h3>{{ $photo->titre }}</h3>
-            <p>Note : {{ $photo->note }}</p>
+    <div class="modal-backdrop">
+        <div class="largephoto">
+            <img src="" alt="">
         </div>
-    @empty
-        <p>Aucune photo dans cet album.</p>
-    @endforelse
+    </div>
+
+    <div class="photos">
+        @forelse ($photos as $photo)
+            <div class="photo">
+                <img src="{{ $photo->url }}" alt="{{ $photo->titre }}">
+                <h3>{{ $photo->titre }}</h3>
+                <p>Note : {{ $photo->note }}</p>
+            </div>
+        @empty
+            <p>Aucune photo dans cet album.</p>
+        @endforelse
+    </div>
 </div>
 
 <script>
-    let modal = document.querySelector('modal-backdrop');
-    let modalimg = document.querySelector('img');
+    let modal = document.querySelector('.modal-backdrop');
+    let modalimg = document.querySelector('.largephoto img');
 
-    document.querySelectorAll('img', 'modalimg')
+    document.querySelectorAll('.photo img').forEach(img => {
+        img.onclick = function() {
+            modalimg.src = this.src;
+            modal.classList.add('active');
+        };
+    });
+
+    modal.onclick = function() {
+        modal.classList.remove('active');
+    };
 </script>
 @endsection

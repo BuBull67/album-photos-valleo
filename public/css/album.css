@@ -1,43 +1,114 @@
-.photos {
+.album-page {
+    --bg-card: #ffffff;
+    --ink: #1f1d1a;
+    --ink-muted: #6b655c;
+    --border: #e3ddd3;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+    color: var(--ink);
+}
+
+.album-back {
+    display: inline-block;
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.album-back:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.album-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Grille d'album */
+.album-page .photos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    align-items: start;
 }
 
-.photo img {
+.album-page .photo {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 10px 14px;
+    box-shadow: 0 2px 6px rgba(31, 29, 26, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.album-page .photo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(31, 29, 26, 0.08);
+}
+
+.album-page .photo img {
+    display: block;
     width: 100%;
-    height: 200px;
+    height: 210px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 3px;
+    cursor: zoom-in;
 }
 
+.album-page .photo h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 12px 4px 4px;
+}
+
+.album-page .photo p {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin: 0 4px;
+}
+
+/* Modale d'agrandissement */
 .modal-backdrop {
-     background-color: rgba(0, 0, 0, 0.5);
-     position: fixed;
-     top: 0;
-     left: 0;
-     right: 0;
-     bottom: 0; 
-       display: none;
-    transform: translateX(-100%);
+    background-color: rgba(20, 18, 15, 0.85);
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    z-index: 1000;
+    cursor: zoom-out;
 }
-
-
 
 .modal-backdrop.active {
     display: flex;
-    transform: translateX(0);
 }
 
 .largephoto {
-   
-    position: absolute;
-    top: 5%;
-    right: 10%;
-    bottom: 5%;
-    left: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 92vw;
+    max-height: 92vh;
 }
 
 .largephoto img {
-    border-radius:  40px;
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    background-color: #ffffff;
+    padding: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
