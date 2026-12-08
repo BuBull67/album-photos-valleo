@@ -19,7 +19,7 @@
     <div class="photos">
         @forelse ($photos as $photo)
             <div class="photo">
-                <img src="{{ $photo->url }}" alt="{{ $photo->titre }}">
+                <img src="{{ asset($photo->url) }}" alt="{{ $photo->titre }}">
                 <h3>{{ $photo->titre }}</h3>
                 <p>Note : {{ $photo->note }}</p>
             </div>
